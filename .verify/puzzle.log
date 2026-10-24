@@ -1,0 +1,52 @@
+
+ RUN  v2.1.9 /workspace/chats/a828d9bbe78d57ec28ec3de2
+
+ ❯ src/engine/puzzle/puzzle.test.ts (20 tests | 2 failed) 17ms
+   × simulate > stops a loop that never ends instead of hanging 8ms
+     → expected 'incomplete' to be 'limit' // Object.is equality
+   × scoreLevel > awards three stars for a solved, complete, short program 2ms
+     → expected 2 to be 3 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/engine/puzzle/puzzle.test.ts > simulate > stops a loop that never ends instead of hanging
+AssertionError: expected 'incomplete' to be 'limit' // Object.is equality
+
+Expected: "limit"
+Received: "incomplete"
+
+ ❯ src/engine/puzzle/puzzle.test.ts:111:27
+    109|       { k: 'while', sense: 'batteryLeft', body: [{ k: 'turnLeft' }] },
+    110|     ], { maxSteps: 50 })
+    111|     expect(result.status).toBe('limit')
+       |                           ^
+    112|     expect(result.stepsExecuted).toBeLessThanOrEqual(51)
+    113|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/engine/puzzle/puzzle.test.ts > scoreLevel > awards three stars for a solved, complete, short program
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ src/engine/puzzle/puzzle.test.ts:150:25
+    148|     const score = scoreLevel(program, simulate(board, program), levelP…
+    149|     expect(score.solved).toBe(true)
+    150|     expect(score.stars).toBe(3)
+       |                         ^
+    151|   })
+    152| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 18 passed (20)
+   Start at  03:44:41
+   Duration  328ms (transform 89ms, setup 0ms, collect 82ms, tests 17ms, environment 0ms, prepare 77ms)
+
+EXIT=1

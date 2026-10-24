@@ -1,0 +1,38 @@
+
+ RUN  v2.1.9 /workspace/chats/a828d9bbe78d57ec28ec3de2
+
+ ✓ src/engine/mastery/mastery.test.ts (19 tests) 11ms
+ ❯ src/content/content.test.ts (81 tests | 1 failed) 45ms
+   × content shape > writes an explanation and a hint for every item 8ms
+     → expected 2 to be 3 // Object.is equality
+ ✓ src/engine/puzzle/puzzle.test.ts (20 tests) 10ms
+ ✓ src/storage/storage.test.ts (11 tests) 8ms
+ ✓ src/engine/runner/sandbox.test.ts (6 tests) 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/content/content.test.ts > content shape > writes an explanation and a hint for every item
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ src/content/content.test.ts:65:42
+     63|       } else {
+     64|         expect(item.lines.length).toBeGreaterThan(1)
+     65|         expect(new Set(item.lines).size).toBe(item.lines.length)
+       |                                          ^
+     66|       }
+     67|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 136 passed (137)
+   Start at  03:49:22
+   Duration  1.43s (transform 244ms, setup 0ms, collect 326ms, tests 80ms, environment 1ms, prepare 313ms)
+
+EXIT=1
