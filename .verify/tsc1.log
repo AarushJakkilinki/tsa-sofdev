@@ -1,7 +1,0 @@
-src/content/items.ts(27,5): error TS2353: Object literal may only specify known properties, and 'variant' does not exist in type 'OrderItem'.
-src/content/items.ts(80,5): error TS2353: Object literal may only specify known properties, and 'variant' does not exist in type 'OrderItem'.
-src/content/items.ts(103,5): error TS2353: Object literal may only specify known properties, and 'variant' does not exist in type 'OrderItem'.
-src/content/items.ts(232,5): error TS2353: Object literal may only specify known properties, and 'variant' does not exist in type 'OrderItem'.
-src/content/items.ts(312,5): error TS2353: Object literal may only specify known properties, and 'variant' does not exist in type 'OrderItem'.
-src/content/items.ts(375,5): error TS2353: Object literal may only specify known properties, and 'variant' does not exist in type 'OrderItem'.
-EXIT=2
