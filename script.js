@@ -356,21 +356,6 @@ function openPage(name) {
     if (active) item.setAttribute("aria-current", "page");
     else item.removeAttribute("aria-current");
   });
-  document.querySelectorAll(".nav-subitem").forEach(item => {
-    const active = item.dataset.page === name;
-    item.classList.toggle("active", active);
-    if (active) item.setAttribute("aria-current", "page");
-    else item.removeAttribute("aria-current");
-  });
-
-  document.querySelectorAll(".nav-group").forEach(group => {
-    const activeChild = [...group.querySelectorAll("[data-page]")].some(item => item.dataset.page === name);
-    group.classList.toggle("has-active-child", activeChild);
-    group.querySelector(".nav-group-toggle")?.setAttribute("aria-expanded", String(activeChild));
-    const submenu = group.querySelector(".nav-submenu");
-    if (submenu) submenu.hidden = !activeChild;
-  });
-
   if (name === "Home") {
     dashboard.hidden = false;
     placeholderPage.hidden = true;
@@ -664,7 +649,15 @@ function renderLearnPage(selectedLanguage, selectedLesson = null) {
         </section>
       </div>
       ${renderLearningHighlights(activeLanguage)}
+      ${renderProjectLibrarySection()}
     </div>`;
+
+  dynamicPageContent.querySelectorAll("[data-open-project]").forEach(button => {
+    button.addEventListener("click", () => {
+      renderLearnPage(button.dataset.openProject);
+      dynamicPageContent.querySelector(".curriculum-layout")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 
   dynamicPageContent.querySelectorAll("[data-language-tab]").forEach(tab => {
     tab.addEventListener("click", () => renderLearnPage(tab.dataset.languageTab));
@@ -700,23 +693,6 @@ function renderLearnPage(selectedLanguage, selectedLesson = null) {
   document.getElementById("openSandbox").addEventListener("click", () => renderSandboxPage(activeLanguage));
 }
 function renderPlaceholderPage(name) {
-  if (name === "Projects") {
-    const cards = Object.entries(window.codeUpProjects || {}).map(([language, project]) => `
-      <article class="project-library-card">
-        <p class="section-kicker">${escapeHtml(language)}</p><h3>${escapeHtml(project.title)}</h3>
-        <p>${escapeHtml(project.prompt)}</p>
-        <button class="account-submit" data-open-project="${escapeHtml(language)}">Open project →</button>
-      </article>`).join("");
-    dynamicPageContent.innerHTML = `<div class="page-heading"><div><p>BUILD SOMETHING REAL</p><h2>Project library</h2></div><span class="friend-count">${Object.keys(window.codeUpProjects || {}).length} guided projects</span></div>
-      <p class="language-description">Practice a skill by building a small project. Each project includes starter code, a hint, and a simple requirement check.</p>
-      <div class="project-library-grid">${cards || "<p>Projects are loading. Refresh this page to try again.</p>"}</div>`;
-    dynamicPageContent.querySelectorAll("[data-open-project]").forEach(button => button.addEventListener("click", () => {
-      openPage("Learn");
-      renderLearnPage(button.dataset.openProject);
-    }));
-    return;
-  }
-
   if (name === "Coding Games") {
     const games = [
       { id:"predict", title:"Predict the Output", description:"Trace a few statements and choose the final value.", question:"let points = 4;\npoints += 3;\nconsole.log(points);", choices:["4","7","12"], answer:1, explain:"points starts at 4, then 3 is added. The final value is 7." },
@@ -811,6 +787,29 @@ function renderLearningHighlights(language) {
         </article>
       </div>
       <p class="learning-content-note">Work through the lessons in order, then apply the ideas in a guided project or the private Playground.</p>
+    </section>`;
+}
+
+/*
+  Keeps guided projects inside the Learn destination instead of creating another sidebar page.
+*/
+function renderProjectLibrarySection() {
+  const projects = Object.entries(window.codeUpProjects || {});
+  const cards = projects.map(([language, project]) => `
+    <article class="project-library-card">
+      <p class="section-kicker">${escapeHtml(language)}</p>
+      <h3>${escapeHtml(project.title)}</h3>
+      <p>${escapeHtml(project.prompt)}</p>
+      <button class="account-submit" type="button" data-open-project="${escapeHtml(language)}">Explore this skill →</button>
+    </article>`).join("");
+  return `
+    <section class="learn-project-section" aria-label="Guided project library">
+      <div class="page-heading">
+        <div><p>PUT YOUR SKILLS TO WORK</p><h2>Guided projects</h2></div>
+        <span class="friend-count">${projects.length} projects</span>
+      </div>
+      <p class="language-description">Apply what you learn with small, guided builds. Each project includes starter code, a hint, and a simple requirement check.</p>
+      <div class="project-library-grid">${cards || "<p>Projects are loading. Refresh this page to try again.</p>"}</div>
     </section>`;
 }
 
@@ -1256,19 +1255,6 @@ accountForm.addEventListener("submit", async event => {
 });
 
 navItems.forEach(item => {
-  item.addEventListener("click", () => openPage(item.dataset.page));
-});
-
-document.querySelectorAll(".nav-group-toggle").forEach(toggle => {
-  toggle.addEventListener("click", () => {
-    const group = toggle.closest(".nav-group");
-    const submenu = group.querySelector(".nav-submenu");
-    const opening = submenu.hidden;
-    submenu.hidden = !opening;
-    toggle.setAttribute("aria-expanded", String(opening));
-  });
-});
-document.querySelectorAll(".nav-subitem").forEach(item => {
   item.addEventListener("click", () => openPage(item.dataset.page));
 });
 
