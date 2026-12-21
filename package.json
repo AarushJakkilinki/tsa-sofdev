@@ -1,0 +1,15 @@
+{
+  "name": "codeup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CodeUp learning-town web app",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check script.js && node --check projects.js && node --check sandbox-runner.js && node --check sandbox-engines.js && node --check curriculum-data.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

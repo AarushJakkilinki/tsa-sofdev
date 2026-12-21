@@ -1,0 +1,306 @@
+<!--
+  CodeUp dashboard
+  This file defines the complete semantic HTML structure for the page.
+  CSS controls appearance and layout; script.js controls navigation and feedback.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character encoding and responsive viewport settings -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn JavaScript, Python, HTML and CSS, SQL, and code reading through guided lessons, projects, and safe practice.">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>CodeUp | Learn to Code. Build Your World.</title>
+
+  <!-- Google Fonts: DM Sans for body text, Fredoka for friendly headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet and JavaScript entry point -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+  <!-- app-shell creates the two-column desktop layout: sidebar and main content -->
+  <div class="app-shell">
+    <!-- Sidebar: persistent branding, navigation, and user summary -->
+    <aside class="sidebar">
+      <!-- Brand link identifies the app and leads back to the home view -->
+      <a class="brand" href="#" aria-label="CodeUp home">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>Code<span>Up</span></span>
+      </a>
+
+      <!-- Primary navigation; data-page values are used by JavaScript -->
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="Home" aria-current="page"><span class="nav-icon">⌂</span><span>Home</span></button>
+        <div class="nav-group">
+          <button class="nav-item nav-group-toggle" type="button" aria-expanded="false" aria-controls="learnSubmenu"><span class="nav-icon">▦</span><span>Learn + Projects</span><span class="nav-chevron">⌄</span></button>
+          <div class="nav-submenu" id="learnSubmenu" hidden>
+            <button class="nav-subitem" data-page="Learn">Learning Academy</button>
+            <button class="nav-subitem" data-page="Projects">Project Library</button>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button class="nav-item nav-group-toggle" type="button" aria-expanded="false" aria-controls="createSubmenu"><span class="nav-icon">⌨</span><span>Create + Play</span><span class="nav-chevron">⌄</span></button>
+          <div class="nav-submenu" id="createSubmenu" hidden>
+            <button class="nav-subitem" data-page="Playground">Code Playground</button>
+            <button class="nav-subitem" data-page="Coding Games">Coding Games</button>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button class="nav-item nav-group-toggle" type="button" aria-expanded="false" aria-controls="worldSubmenu"><span class="nav-icon">⌘</span><span>World + Progress</span><span class="nav-chevron">⌄</span></button>
+          <div class="nav-submenu" id="worldSubmenu" hidden>
+            <button class="nav-subitem" data-page="Your Town">Your Town</button>
+            <button class="nav-subitem" data-page="Achievements">Achievements</button>
+          </div>
+        </div>
+        <button class="nav-item" data-page="Friends"><span class="nav-icon">♧</span><span>Community</span><span class="nav-dot"></span></button>
+        <button class="nav-item" data-page="Settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+      </nav>
+
+      <!-- User shortcut at the bottom of the sidebar -->
+      <div class="sidebar-footer">
+        <button class="profile-mini" id="profileButton">
+          <span class="avatar">AM</span>
+          <span class="profile-copy"><strong id="sidebarName">New Learner</strong><small id="sidebarLevel">Level 1</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main page content -->
+    <main class="main" id="mainContent" tabindex="-1">
+      <!-- Header: greeting, current date, currency, and notifications -->
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="dayGreeting">Tuesday, 18 June</p>
+          <h1 id="pageTitle">Welcome, Learner!</h1>
+        </div>
+        <div class="top-actions">
+          <div class="currency"><span class="coin">◆</span><strong id="currencyAmount">0</strong></div>
+          <button class="icon-button" id="notificationButton" aria-label="Notifications">♢<span class="notification-dot"></span></button>
+        </div>
+      </header>
+
+      <!-- Home dashboard: learning content on the left and account cards on the right -->
+      <section class="dashboard" id="dashboard">
+        <!-- Primary learning column -->
+        <div class="primary-column">
+          <!-- Hero card highlights the lesson the user should continue -->
+          <article class="hero-card">
+            <div class="hero-copy">
+              <p class="hero-label">CONTINUE LEARNING</p>
+              <h2>CSS Layout Basics</h2>
+              <p>Build a flexible page with boxes and grids.</p>
+              <div class="lesson-progress">
+                <div class="progress-label"><span id="heroLessonCount">Starter lesson</span><strong id="heroProgressLabel">0%</strong></div>
+                <div class="progress-track"><span id="heroProgressBar" style="width:0%"></span></div>
+              </div>
+              <button class="primary-button" id="continueButton">Continue lesson <span>→</span></button>
+            </div>
+            <!-- Decorative code-window illustration; aria-hidden hides it from screen readers -->
+            <div class="hero-art" aria-hidden="true">
+              <div class="window-card">
+                <div class="window-bar"><i></i><i></i><i></i></div>
+                <div class="code-lines"><b></b><b></b><b></b><b></b></div>
+                <div class="art-grid"><span></span><span></span><span></span></div>
+              </div>
+              <div class="float-badge">Learn · practice · build</div>
+            </div>
+          </article>
+
+          <article class="project-prompt-card">
+            <div class="project-prompt-icon" aria-hidden="true">&lt;/&gt;</div>
+            <div class="project-prompt-copy">
+              <p class="eyebrow">YOUR FIRST MINI-PROJECT</p>
+              <h2>Make a name tag with code</h2>
+              <p>Practice variables and output. Hints are included, and your town rewards real progress.</p>
+            </div>
+            <button class="project-prompt-action" id="startProjectButton" type="button">Try the project <span>→</span></button>
+          </article>
+
+          <!-- Collection of learning paths and progress -->
+          <section class="section-block">
+            <div class="section-heading">
+              <h2>Your paths</h2>
+              <button class="text-button" data-page-link="Learn">View all <span>→</span></button>
+            </div>
+            <div class="path-grid">
+              <!-- Each learning path begins at zero and can be opened independently. -->
+              <article class="path-card">
+                <div class="path-icon js-icon">JS</div>
+                <div class="path-info">
+                  <h3>JavaScript</h3>
+                  <p>Beginner · 8 lessons</p>
+                  <div class="mini-progress"><span style="width:0%"></span></div>
+                  <small>0% complete</small>
+                </div>
+                <button class="round-arrow" data-language="JavaScript" aria-label="Open JavaScript path">→</button>
+              </article>
+              <article class="path-card">
+                <div class="path-icon html-icon">&lt;/&gt;</div>
+                <div class="path-info">
+                  <h3>HTML &amp; CSS</h3>
+                  <p>Beginner · 8 lessons</p>
+                  <div class="mini-progress"><span style="width:0%"></span></div>
+                  <small>0% complete</small>
+                </div>
+                <button class="round-arrow" data-language="HTML &amp; CSS" aria-label="Open HTML and CSS path">→</button>
+              </article>
+              <article class="path-card">
+                <div class="path-icon python-icon">Py</div>
+                <div class="path-info">
+                  <h3>Python</h3>
+                  <p>Beginner · 8 lessons</p>
+                  <div class="mini-progress"><span style="width:0%"></span></div>
+                  <small>0% complete</small>
+                </div>
+                <button class="round-arrow" data-language="Python" aria-label="Open Python path">→</button>
+              </article>
+              <article class="path-card">
+                <div class="path-icon sql-icon">SQL</div>
+                <div class="path-info">
+                  <h3>SQL</h3>
+                  <p>Beginner · 8 lessons</p>
+                  <div class="mini-progress"><span style="width:0%"></span></div>
+                  <small>0% complete</small>
+                </div>
+                <button class="round-arrow" data-language="SQL" aria-label="Open SQL path">→</button>
+              </article>
+              <article class="path-card">
+                <div class="path-icon reading-icon">Aa</div>
+                <div class="path-info">
+                  <h3>Code Reading</h3>
+                  <p>Beginner · 8 lessons</p>
+                  <div class="mini-progress"><span style="width:0%"></span></div>
+                  <small>0% complete</small>
+                </div>
+                <button class="round-arrow" data-language="Code Reading" aria-label="Open Code Reading path">→</button>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right rail: level, streak, town, and badge summary cards -->
+        <aside class="right-column">
+          <!-- Player level and XP progress -->
+          <article class="stat-card level-card">
+            <div class="level-header">
+              <div class="level-ring"><span id="levelNumber">1</span></div>
+              <div><p>PLAYER LEVEL</p><strong>Curious Coder</strong></div>
+            </div>
+            <div class="xp-row"><span id="xpText">0 / 2,000 XP</span><strong id="xpRemaining">2,000 to go</strong></div>
+            <div class="progress-track xp-track"><span id="xpBar" style="width:0%"></span></div>
+          </article>
+
+          <!-- Weekly streak summary -->
+          <article class="stat-card streak-card">
+            <div class="card-heading">
+              <h3>Learning streak</h3>
+              <button aria-label="Streak details">•••</button>
+            </div>
+            <div class="streak-content">
+              <div class="flame">♨</div>
+              <div><strong id="streakCount">0 days</strong><span id="streakBest">Personal best: 0</span></div>
+            </div>
+            <div class="week-row">
+              <div class="day"><span>M</span><b>·</b></div>
+              <div class="day"><span>T</span><b>·</b></div>
+              <div class="day"><span>W</span><b>·</b></div>
+              <div class="day"><span>T</span><b>·</b></div>
+              <div class="day"><span>F</span><b>·</b></div>
+              <div class="day"><span>S</span><b>·</b></div>
+              <div class="day"><span>S</span><b>·</b></div>
+            </div>
+          </article>
+
+          <!-- Small illustrated preview of the user's town -->
+          <article class="town-card">
+            <div class="town-sky">
+              <div class="cloud cloud-one"></div>
+              <div class="cloud cloud-two"></div>
+              <div class="sun"></div>
+              <div class="hill hill-back"></div>
+              <div class="hill hill-front"></div>
+              <div class="house">
+                <div class="roof"></div>
+                <div class="building"><i class="window w1"></i><i class="window w2"></i><i class="door"></i></div>
+              </div>
+              <div class="tree tree-one"><i></i></div>
+              <div class="tree tree-two"><i></i></div>
+            </div>
+            <div class="town-info">
+              <div><p>TOWN LEVEL</p><strong id="townNameLevel">Oakridge · Level 1</strong></div>
+              <button class="round-arrow town-arrow" aria-label="Visit town">→</button>
+            </div>
+          </article>
+
+          <!-- Most recently earned badge showcase -->
+          <article class="badge-card">
+            <div class="card-heading">
+              <h3>Next badge</h3>
+              <button class="text-button" data-page-link="Achievements">View all</button>
+            </div>
+            <div class="badge-row">
+              <div class="badge gold-badge"><span>★</span><small>Complete 1st project</small></div>
+              <div class="badge purple-badge"><span>♢</span><small>Explore CSS</small></div>
+              <div class="badge blue-badge"><span>⌁</span><small>Start streak</small></div>
+            </div>
+          </article>
+        </aside>
+      </section>
+
+      <!-- Placeholder view shown when JavaScript switches away from Home -->
+      <section class="placeholder-page" id="placeholderPage" hidden>
+        <div id="dynamicPageContent"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Accessible live-region toast for temporary interaction feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Account gate: users must create a profile before accessing the dashboard -->
+  <div class="account-overlay" id="accountOverlay" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <div class="account-modal">
+      <div class="account-brand"><span class="brand-mark">&lt;/&gt;</span><strong>CodeUp</strong></div>
+      <h2 id="accountTitle">Create your account</h2>
+      <p id="accountSubtitle">Create an account to save your progress and connect with friends.</p>
+      <form id="accountForm">
+        <label class="register-field">Display name
+          <input id="displayName" name="displayName" type="text" maxlength="24" placeholder="How should we call you?" required>
+        </label>
+        <label class="register-field">Username
+          <input id="username" name="username" type="text" maxlength="20" pattern="[A-Za-z0-9_]+" placeholder="your_username" required>
+        </label>
+        <label>Email
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+        </label>
+        <label>Password
+          <input id="password" name="password" type="password" minlength="10" maxlength="128" placeholder="At least 10 characters" required>
+        </label>
+        <fieldset class="register-field">
+          <legend>What do you want to learn first?</legend>
+          <div class="goal-options">
+            <label><input type="radio" name="goal" value="JavaScript" checked> JavaScript</label>
+            <label><input type="radio" name="goal" value="HTML &amp; CSS"> HTML &amp; CSS</label>
+            <label><input type="radio" name="goal" value="Python"> Python</label>
+            <label><input type="radio" name="goal" value="SQL"> SQL</label>
+            <label><input type="radio" name="goal" value="Code Reading"> Code Reading</label>
+          </div>
+        </fieldset>
+        <p class="account-error" id="accountError" role="alert" hidden></p>
+        <button class="account-submit" id="accountSubmit" type="submit">Create account <span>→</span></button>
+      </form>
+      <button class="auth-mode-toggle" id="authModeToggle" type="button">Already have an account? Sign in</button>
+      <small class="privacy-note">Your account is stored by this CodeUp server.</small>
+    </div>
+  </div>
+  <script type="module" src="script.js"></script>
+  <script src="projects.js"></script>
+  <script type="module" src="sandbox-runner.js"></script>
+</body>
+</html>
