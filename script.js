@@ -58,6 +58,7 @@ const DEFAULT_STATE = {
   townBuildings: STARTING_BUILDINGS.slice()
 };
 let currentUser = null;
+let guestMode = false;
 let currentState = { ...DEFAULT_STATE };
 let authMode = "register";
 const sandboxDrafts = {};
@@ -73,6 +74,50 @@ const sandboxTemplates = {
   Sends same-origin JSON requests to the backend and reports API errors explicitly.
 */
 async function apiRequest(path, options = {}) {
+  if (guestMode && path === "/api/state") {
+    if ((options.method || "GET").toUpperCase() === "PUT") {
+      try { localStorage.setItem("codeup-guest-state", JSON.stringify(JSON.parse(options.body).state)); }
+      catch (error) { console.warn("Guest progress could not be saved locally:", error); }
+      return { success: true };
+    }
+    try {
+      return { state: JSON.parse(localStorage.getItem("codeup-guest-state") || "null") || { ...DEFAULT_STATE } };
+    } catch {
+      return { state: { ...DEFAULT_STATE } };
+    }
+  }
+  if (guestMode && path.startsWith("/api/sandbox/snippets")) {
+    let snippets = [];
+    try { snippets = JSON.parse(localStorage.getItem("codeup-guest-snippets") || "[]"); } catch { snippets = []; }
+    const method = (options.method || "GET").toUpperCase();
+    if (method === "GET") return { snippets };
+    if (method === "POST") {
+      const draft = JSON.parse(options.body || "{}");
+      const saved = { ...draft, id: `guest-${Date.now()}` };
+      snippets.push(saved);
+      localStorage.setItem("codeup-guest-snippets", JSON.stringify(snippets));
+      return { snippet: saved };
+    }
+    const snippetId = decodeURIComponent(path.split("/").pop());
+    if (method === "PUT") {
+      const updated = JSON.parse(options.body || "{}");
+      snippets = snippets.map(item => item.id === snippetId ? { ...item, ...updated, id: snippetId } : item);
+      localStorage.setItem("codeup-guest-snippets", JSON.stringify(snippets));
+      return { success: true };
+    }
+    if (method === "DELETE") {
+      localStorage.setItem("codeup-guest-snippets", JSON.stringify(snippets.filter(item => item.id !== snippetId)));
+      return { success: true };
+    }
+  }
+  if (guestMode && path === "/api/profile") {
+    const profile = JSON.parse(options.body || "{}");
+    return { user: { name: profile.name || "Guest Learner", username: profile.username || "guest", goal: profile.goal || "JavaScript" } };
+  }
+  if (guestMode && path === "/api/auth/logout") return { success: true };
+  if (guestMode) {
+    throw new Error("This feature requires an account and the CodeUp server. You can still explore lessons, projects, and browser-based coding activities as a guest.");
+  }
   const response = await fetch(`${API_BASE_URL}${path}`, {
     credentials: API_BASE_URL ? "include" : "same-origin",
     ...options,
@@ -1031,7 +1076,7 @@ async function renderFriendsPage() {
   Generates the personalized settings page and allows profile updates.
 */
 function renderSettingsPage() {
-  const profile = currentUser;
+  const profile = currentUser || { name: "Guest Learner", username: "guest", goal: "JavaScript" };
   const settings = currentState.settings || DEFAULT_STATE.settings;
   dynamicPageContent.innerHTML = `
     <div class="settings-page">
@@ -1276,7 +1321,11 @@ async function initializeAccount() {
   try {
     const result = await apiRequest("/api/auth/me");
     if (!result.user) {
-      accountOverlay.classList.remove("hidden");
+      guestMode = true;
+      currentUser = null;
+      await loadState();
+      accountOverlay.classList.add("hidden");
+      showToast("You're exploring CodeUp as a guest. Your learning progress is saved in this browser.");
       return;
     }
     currentUser = result.user;
@@ -1284,9 +1333,20 @@ async function initializeAccount() {
     await loadState();
     accountOverlay.classList.add("hidden");
   } catch (error) {
-    accountOverlay.classList.remove("hidden");
-    accountError.textContent = error.message;
-    accountError.hidden = false;
+    // Static hosts such as GitHub Pages do not run the Node.js API.
+    // Let visitors explore the complete browser-based learning experience anyway.
+    guestMode = true;
+    currentUser = null;
+    try {
+      await loadState();
+    } catch (stateError) {
+      console.warn("Guest state could not be loaded:", stateError);
+      currentState = { ...DEFAULT_STATE };
+      applyPreferences();
+      updateProgressDisplay();
+    }
+    accountOverlay.classList.add("hidden");
+    showToast("Welcome to CodeUp! Guest mode is active; progress is saved on this browser.");
   }
 }
 

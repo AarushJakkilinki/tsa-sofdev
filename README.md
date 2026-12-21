@@ -80,3 +80,9 @@ The source is organized by responsibility rather than compressed into a single f
 CodeUp's educational loop is: **learn one concept → inspect an example → answer a knowledge check → practice safely → complete a project → reflect on progress**. Games and town-building are supporting motivation features; the learning content and demonstrated skill progression remain the center of the product.
 
 The project should be presented as a working educational prototype. Do not describe the restricted practice engines as production compilers or claim that every programming language feature is supported.
+
+## GitHub Pages and guest mode
+
+CodeUp can be explored on static hosting such as GitHub Pages without creating an account. When the server API is unavailable, the site automatically switches to guest mode: lessons, guided projects, browser-based coding activities, preferences, progress, and saved playground snippets remain available, with guest data stored locally in that browser. Friends and other server-backed community features require the Node.js server and an account. Guest progress is browser-local and does not sync between devices or browsers.
+
+For the full account, friends, and shared-data experience, run the Node.js server with `npm start`. GitHub Pages cannot run `server.js` or SQLite.
