@@ -123,14 +123,14 @@ button { cursor: pointer; }
   letter-spacing: -2px;
 }
 
-.side-nav { display: flex; flex-direction: column; gap: 7px; }
+.side-nav { display: flex; flex-direction: column; gap: 5px; }
 /* Navigation buttons show an icon and label, while the active state changes color */
 .nav-item {
   position: relative;
-  height: 50px;
+  min-height: 46px;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
   border: 0;
   border-radius: 12px;
@@ -1197,3 +1197,9 @@ body.theme-dark .challenge-question { color: var(--ink); }
     justify-self: start;
   }
 }
+
+
+/* Guided projects live below the lessons in the Learn destination. */
+.learn-project-section { margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--line); }
+.learn-project-section .page-heading { margin-bottom: 10px; }
+.learn-project-section .language-description { margin-bottom: 18px; }
