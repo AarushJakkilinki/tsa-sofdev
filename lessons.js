@@ -220,7 +220,7 @@ export function renderProject(view, slug) {
     status.textContent = left ? `${left} thing${left === 1 ? "" : "s"} left to do.` : "Every requirement is met.";
   };
   let timer = null;
-  createWorkbench(view.querySelector("[data-bench-box]"), {
+  const bench = createWorkbench(view.querySelector("[data-bench-box]"), {
     code: current, language, resetTo: project.starter,
     onChange: source => {
       window.clearTimeout(timer);
@@ -231,7 +231,7 @@ export function renderProject(view, slug) {
   review(current);
   button.addEventListener("click", async () => {
     window.clearTimeout(timer);
-    review(current); // Check the newest code, in case the button was pressed right after typing.
+    review(bench.editor.value); // Read the editor directly so the latest keystroke is never missed.
     if (button.disabled) return;
     button.disabled = true;
     try {
