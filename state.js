@@ -118,11 +118,12 @@ let queue = Promise.resolve();
 export function updateState(change) {
   const job = queue.then(async () => {
     const next = structuredClone(app.state);
-    change(next);
+    const result = change(next);
     await api("/api/state", "PUT", { state: next });
     app.state = next;
     applySettings();
     announce();
+    return result;
   });
   queue = job.catch(() => {}); // One failed save must not block the next one.
   return job;
@@ -189,32 +190,57 @@ export function townBuildings(mode = app.state.mode) {
 
 /* ==================== Rewards ==================== */
 
-// Adds XP and coins together with the change that earned them, in a single save.
-// Returns whether the learner reached a new level.
-export async function earn(xp, coins, change = () => {}) {
-  const before = levelInfo().level;
-  await updateState(state => {
+// Awards are calculated inside the save queue. This matters when a learner
+// clicks twice quickly: the second save sees the first completion and cannot
+// accidentally award the same XP and coins again.
+async function earnOnce(xp, coins, change) {
+  return updateState(state => {
+    if (!change(state)) return null;
+    const before = levelInfo(Number(state.xp) || 0).level;
     state.xp = (Number(state.xp) || 0) + xp;
     state.currency = (Number(state.currency) || 0) + coins;
-    change(state);
+    const after = levelInfo(state.xp);
+    return { xp, coins, levelUp: after.level > before ? after : null };
   });
-  return { xp, coins, levelUp: levelInfo().level > before ? levelInfo() : null };
 }
 
-// Lessons are finished in order, and each one pays its reward only once.
+// Adds XP and coins together with the change that earned them, in a single save.
+export async function earn(xp, coins, change = () => {}) {
+  return earnOnce(xp, coins, state => { change(state); return true; });
+}
+
+// Lessons are completed in order. The order check and reward happen in the
+// same queued save, so two tabs cannot both claim the same lesson reward.
 export async function completeLesson(language, index) {
-  const done = lessonsDone(language);
-  if (index < done) return null;
-  if (index > done) throw new Error("Complete lessons in order to unlock the next one.");
-  return earn(100, 25, state => { state.progress[language] = done + 1; });
+  if (!lessonCatalog[language] || !Number.isInteger(index) || index < 0 || index >= lessonCatalog[language].lessons.length) {
+    throw new Error("That lesson does not exist.");
+  }
+  return earnOnce(100, 25, state => {
+    const done = Math.min(Math.max(0, Number(state.progress[language]) || 0), lessonCatalog[language].lessons.length);
+    if (index < done) return false;
+    if (index > done) throw new Error("Complete lessons in order to unlock the next one.");
+    state.progress[language] = done + 1;
+    return true;
+  });
 }
+
 export async function completeProject(language) {
-  if (app.state.projectCompletions[language]) return null;
-  return earn(50, 10, state => { state.projectCompletions[language] = true; });
+  if (!lessonCatalog[language]) throw new Error("That project does not exist.");
+  return earnOnce(50, 10, state => {
+    if (state.projectCompletions[language]) return false;
+    state.projectCompletions[language] = true;
+    return true;
+  });
 }
+
 export async function completeGame(id, xp = 25, coins = 5) {
-  if (app.state.challengeCompletions[id]) return null;
-  return earn(xp, coins, state => { state.challengeCompletions[id] = true; });
+  if (![...GAME_IDS, "defense"].includes(id)) throw new Error("That coding challenge does not exist.");
+  if (!Number.isFinite(xp) || xp < 0 || !Number.isFinite(coins) || coins < 0) throw new Error("That reward is not valid.");
+  return earnOnce(xp, coins, state => {
+    if (state.challengeCompletions[id]) return false;
+    state.challengeCompletions[id] = true;
+    return true;
+  });
 }
 
 /* ==================== Daily review ==================== */
@@ -233,15 +259,19 @@ export function reviewQuestions(limit = 5) {
   return pool.sort((a, b) => b.order - a.order).slice(0, limit);
 }
 export async function finishReview(answers) {
-  const firstToday = !reviewedToday();
-  return earn(firstToday ? 20 : 0, firstToday ? 5 : 0, state => {
+  return earnOnce(20, 5, state => {
+    const firstToday = state.review.lastDate !== dateKey();
     for (const { id, correct } of answers) {
       const missed = (Number(state.review.missed[id]) || 0) + (correct ? -1 : 1);
       if (missed > 0) state.review.missed[id] = Math.min(missed, 3);
       else delete state.review.missed[id];
     }
-    state.review.count = (Number(state.review.count) || 0) + (firstToday ? 1 : 0);
-    state.review.lastDate = dateKey();
+    if (firstToday) {
+      state.review.count = (Number(state.review.count) || 0) + 1;
+      state.review.lastDate = dateKey();
+      return true;
+    }
+    return false;
   });
 }
 
