@@ -1,0 +1,10 @@
+# Files the live website does not need.
+node_modules
+data
+.env
+.vscode
+server.js
+codeup.test.js
+START_CODEUP.bat
+README.md
+CODE-TOUR.md

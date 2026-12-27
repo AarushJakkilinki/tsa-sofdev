@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!--
+  CodeUp
+  This file holds the parts that stay on every page: the menu, the top bar, and
+  the account form. Everything inside <div id="view"> is drawn by script.js.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn JavaScript, Python, HTML and CSS, SQL, and code reading through short lessons, real code, projects, and games.">
+  <meta name="theme-color" content="#bfe6fb">
+  <title>CodeUp | Learn to Code. Build Your World.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f5eff'/%3E%3Cpath d='M12 10l-6 6 6 6M20 10l6 6-6 6' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <!-- Runs first, so that a dark page never flashes white. -->
+  <script src="theme.js"></script>
+  <!-- Google Fonts: Gabarito for headings, Figtree for text, JetBrains Mono for code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#/home" aria-label="CodeUp home"><span class="brand-mark" data-icon="code"></span><span>CodeUp</span></a>
+      <!-- data-page values are used by script.js to open pages. -->
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item" data-page="Home" type="button"><span class="nav-icon" data-icon="home"></span><span>Home</span></button>
+        <div class="nav-group">
+          <button class="nav-group-toggle" type="button" aria-expanded="true" aria-controls="navLearn"><span class="nav-icon" data-icon="book"></span><span>Learn</span><span class="nav-chevron" data-icon="chevron"></span></button>
+          <div class="nav-submenu" id="navLearn">
+            <button class="nav-subitem" data-page="Learn" type="button">Lessons</button>
+            <button class="nav-subitem" data-page="Projects" type="button">Projects</button>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button class="nav-group-toggle" type="button" aria-expanded="true" aria-controls="navCreate"><span class="nav-icon" data-icon="game"></span><span>Practice</span><span class="nav-chevron" data-icon="chevron"></span></button>
+          <div class="nav-submenu" id="navCreate">
+            <button class="nav-subitem" data-page="Playground" type="button">Playground</button>
+            <button class="nav-subitem" data-page="Coding Games" type="button">Coding games</button>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button class="nav-group-toggle" type="button" aria-expanded="true" aria-controls="navProgress"><span class="nav-icon" data-icon="town"></span><span>Progress</span><span class="nav-chevron" data-icon="chevron"></span></button>
+          <div class="nav-submenu" id="navProgress">
+            <button class="nav-subitem" data-page="Your Town" type="button">Your town</button>
+            <button class="nav-subitem" data-page="Achievements" type="button">Achievements</button>
+          </div>
+        </div>
+        <button class="nav-item" data-page="Friends" type="button"><span class="nav-icon" data-icon="users"></span><span>Community</span><span class="nav-dot" hidden></span></button>
+        <button class="nav-item" data-page="Settings" type="button"><span class="nav-icon" data-icon="gear"></span><span>Settings</span></button>
+      </nav>
+      <a class="profile-mini" href="#/settings"><span class="avatar">L</span><span class="profile-copy"><strong id="sidebarName">Learner</strong><small id="sidebarLevel">Level 1</small><span class="bar" id="sidebarXp"><span></span></span></span></a>
+    </aside>
+
+    <main class="main" id="mainContent" tabindex="-1">
+      <header class="topbar">
+        <a class="brand phone-brand" href="#/home" aria-label="CodeUp home"><span class="brand-mark" data-icon="code"></span></a>
+        <a class="stat" href="#/achievements" title="Learning streak"><span class="stat-icon is-flame" data-icon="flame"></span><strong id="streakAmount">0</strong><span class="sr-only">day streak</span></a>
+        <a class="stat" href="#/town" title="Coins"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--gold)"/><path d="M10 9l-3 3 3 3M14 9l3 3-3 3" fill="none" stroke="#7a4d00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><strong id="currencyAmount">0</strong><span class="sr-only">coins</span></a>
+        <button class="icon-button" id="themeButton" type="button" aria-label="Switch theme"></button>
+        <button class="icon-button" id="notificationButton" type="button" aria-label="Notifications"><span data-icon="bell"></span><span class="notification-dot" hidden></span></button>
+        <button class="button small" id="signUpButton" type="button" data-open-account hidden>Sign up</button>
+      </header>
+      <div id="view"><noscript><p class="empty-card">CodeUp needs JavaScript. Please turn it on in your browser and load the page again.</p></noscript></div>
+    </main>
+  </div>
+
+  <!-- Short messages appear here. Screen readers announce them. -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- The account form. account.js opens it and sends it. -->
+  <dialog class="account" id="accountDialog" aria-labelledby="accountTitle">
+    <button class="icon-button account-close" id="accountClose" type="button" aria-label="Close" data-icon="close"></button>
+    <h2 id="accountTitle">Create your account</h2>
+    <p id="accountSubtitle">Save your progress and learn with friends.</p>
+    <form id="accountForm">
+      <label class="register-field">Display name<input id="displayName" name="displayName" type="text" maxlength="24" placeholder="What should we call you?" autocomplete="nickname" required></label>
+      <label class="register-field">Username<input id="username" name="username" type="text" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" title="3 to 20 letters, numbers, or underscores" placeholder="your_username" autocomplete="username" required></label>
+      <label>Email<input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+      <label>Password<input id="password" name="password" type="password" minlength="10" maxlength="128" placeholder="At least 10 characters" autocomplete="new-password" required></label>
+      <fieldset class="register-field">
+        <legend>What do you want to learn first?</legend>
+        <div class="goal-options">
+          <label><input type="radio" name="goal" value="JavaScript" checked><span>JavaScript</span></label>
+          <label><input type="radio" name="goal" value="HTML &amp; CSS"><span>HTML &amp; CSS</span></label>
+          <label><input type="radio" name="goal" value="Python"><span>Python</span></label>
+          <label><input type="radio" name="goal" value="SQL"><span>SQL</span></label>
+          <label><input type="radio" name="goal" value="Code Reading"><span>Code Reading</span></label>
+        </div>
+      </fieldset>
+      <p class="form-error" id="accountError" role="alert" hidden></p>
+      <button class="button big" id="accountSubmit" type="submit">Create account</button>
+    </form>
+    <button class="quiet-button" id="authModeToggle" type="button">Already have an account? Sign in</button>
+  </dialog>
+
+  <!--
+    Scripts load last, once the page above exists.
+    projects.js   the guided projects
+    script.js     the app, which loads the other files it needs
+    account.js    signing up and signing in
+  -->
+  <script src="projects.js"></script>
+  <script type="module" src="script.js"></script>
+  <script type="module" src="account.js"></script>
+</body>
+</html>
