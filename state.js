@@ -210,7 +210,7 @@ export async function earn(xp, coins, change = () => {}) {
 }
 
 // Lessons are completed in order. The order check and reward happen in the
-// same queued save, so two tabs cannot both claim the same lesson reward.
+// same queued save, so two rapid clicks in the same app session cannot claim the same lesson reward.
 export async function completeLesson(language, index) {
   if (!lessonCatalog[language] || !Number.isInteger(index) || index < 0 || index >= lessonCatalog[language].lessons.length) {
     throw new Error("That lesson does not exist.");
