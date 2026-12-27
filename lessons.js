@@ -107,7 +107,7 @@ export function renderLesson(view, slug, number) {
         question.markWrong();
         playSound("wrong");
         rememberMiss(language, index);
-        player.feedback("wrong", "Not quite", "Read the code once more, then try another answer.");
+        player.feedback("wrong", "Not quite", `${lesson.concept} Look for the part of the code that demonstrates this idea, then try again.`);
         player.enable(false);
         return;
       }
