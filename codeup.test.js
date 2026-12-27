@@ -46,6 +46,18 @@ test("the project includes a source-code tour and human-readable naming guidance
   assert.match(readme, /CODE-TOUR\.md/);
 });
 
+test("Vercel applies baseline browser security headers", () => {
+  const config = JSON.parse(readFileSync(new URL("./vercel.json", import.meta.url), "utf8"));
+  const headers = config.headers.find(rule => rule.source === "/(.*)")?.headers || [];
+  const values = Object.fromEntries(headers.map(header => [header.key.toLowerCase(), header.value]));
+  assert.equal(values["x-content-type-options"], "nosniff");
+  assert.equal(values["x-frame-options"], "DENY");
+  assert.equal(values["referrer-policy"], "strict-origin-when-cross-origin");
+  assert.match(values["permissions-policy"], /camera=\(\)/);
+  assert.match(values["strict-transport-security"], /max-age=63072000/);
+  assert.equal(config.rewrites[0].destination, "/api/index?route=$1");
+});
+
 test("the stylesheet uses defined design tokens", () => {
   const css = readFileSync(new URL("./style.css", import.meta.url), "utf8");
   const usedTokens = new Set([...css.matchAll(/var\((--[\w-]+)/g)].map(match => match[1]));
