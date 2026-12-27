@@ -1,0 +1,26 @@
+name: CodeUp quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests and syntax checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out CodeUp
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.5"
+      - name: Run automated tests
+        run: npm test
+      - name: Check JavaScript syntax
+        run: npm run check
