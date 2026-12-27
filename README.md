@@ -82,6 +82,7 @@ The source is organized by responsibility rather than compressed into a single f
 - The HTML preview is placed in a sandboxed iframe with a restrictive Content Security Policy.
 - Project checks verify expected learning concepts; they do not run arbitrary submitted code on the server.
 - The current server is intended for local development. Before public deployment, review authentication, session-cookie settings, CSRF protections, database backups, HTTPS, rate limits, logging, and an isolated execution service for any future full-language runner.
+- Vercel applies baseline browser security headers: MIME sniffing protection, clickjacking protection, a strict referrer policy, a limited permissions policy, and HSTS.
 - Never run arbitrary learner code directly inside the main web server process.
 
 ## TSA project positioning
