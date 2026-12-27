@@ -66,6 +66,13 @@ test("the stylesheet uses defined design tokens", () => {
   assert.deepEqual(missingTokens, [], "every CSS custom property should have a definition");
 });
 
+test("lesson feedback reteaches the concept and project completion checks the latest editor value", () => {
+  const lessons = readFileSync(new URL("./lessons.js", import.meta.url), "utf8");
+  assert.match(lessons, /lesson\.concept\} Look for the part of the code/);
+  assert.match(lessons, /const bench = createWorkbench\(view\.querySelector\("\[data-bench-box\]"\)/);
+  assert.match(lessons, /review\(bench\.editor\.value\)/);
+});
+
 test("the five learning paths contain eight complete lessons each", () => {
   assert.equal(Object.keys(lessonCatalog).length, 5);
   for (const [language, course] of Object.entries(lessonCatalog)) {
