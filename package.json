@@ -7,10 +7,10 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test",
-    "check": "node --check server.js && node --check script.js && node --check state.js && node --check ui.js && node --check town-art.js && node --check player.js && node --check lessons.js && node --check games.js && node --check theme.js && node --check account.js && node --check api/index.js && node --check projects.js && node --check sandbox-runner.js && node --check sandbox-engines.js && node --check curriculum-data.js"
+    "check": "node --check server.js && node --check script.js && node --check state.js && node --check ui.js && node --check town-art.js && node --check player.js && node --check lessons.js && node --check games.js && node --check theme.js && node --check account.js && node --check api/index.js && node --check api/_lib/accounts.js && node --check api/_lib/friends.js && node --check api/_lib/http.js && node --check api/_lib/security.js && node --check api/_lib/snippets.js && node --check api/_lib/storage.js && node --check projects.js && node --check sandbox-runner.js && node --check sandbox-engines.js && node --check curriculum-data.js && node --check codeup.test.js && node --check state.test.js"
   },
   "engines": {
-    "node": ">=22.5.0"
+    "node": ">=22.13.0"
   },
   "dependencies": {
     "@vercel/blob": "^2.0.0"
