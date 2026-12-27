@@ -30,7 +30,7 @@ CodeUp is a browser-based coding education platform built around short lessons, 
 
 ## Requirements
 
-- Node.js 22.5 or newer (the server uses the built-in `node:sqlite` module).
+- Node.js 22.13 or newer (the server uses the built-in `node:sqlite` module, which is available without an experimental flag from Node 22.13).
 - Running locally needs no npm packages. The Vercel version uses one, `@vercel/blob`, which Vercel installs by itself.
 
 ## Run locally
